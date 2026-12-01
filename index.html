@@ -101,7 +101,7 @@ footer p{margin:6px 0}
 
 <h2>नया episode</h2>
 <a class="latest" href="https://youtu.be/w3CapZ8_esw" target="_blank" rel="noopener">
-<img src="thumbs/ThumbM2-Rashi3-Mithuna.jpg" alt="मिथुन राशि thumbnail" width="640" height="360">
+<img src="thumbs/ThumbM2-Rashi3-Mithuna.jpg?v=3" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/w3CapZ8_esw/hqdefault.jpg'" alt="मिथुन राशि thumbnail" width="640" height="360">
 <div class="cap"><span class="badge">Premiere · 3 Dec · 7:30 PM</span><br><span class="code" style="color:var(--teal);font-weight:800">Rashi 3</span><b>मिथुन राशि · Mithun Rashi (Gemini) – Not Twins, a Couple</b><span class="pbtn">▶ अभी देखें</span></div>
 </a>
 
@@ -178,7 +178,7 @@ $('#tabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>
 function list(){
   const q=$('#q').value.trim().toLowerCase();
   const items=q?D.eps.filter(e=>e.w.includes(q)):D.eps.filter(e=>e.m==M);
-  $('#eps').innerHTML=items.length?items.map(e=>`<div class="ep ${seen[e.v]?'done':''}"><a class="th" href="${yt(e.v)}" target="_blank" rel="noopener"><img loading="lazy" src="${e.t}" alt="" width="640" height="360"></a><div class="t"><a href="${yt(e.v)}" target="_blank" rel="noopener"><span class="code">${esc(e.c)}</span><b>${esc(e.hi)}</b><span>${esc(e.en)}</span></a></div><button class="tick" type="button" data-v="${e.v}" aria-pressed="${!!seen[e.v]}" aria-label="देख लिया: ${esc(e.hi)}">✓</button></div>`).join(''):'<p class="hint">कुछ नहीं मिला। दूसरा शब्द आज़माइए।</p>';
+  $('#eps').innerHTML=items.length?items.map(e=>`<div class="ep ${seen[e.v]?'done':''}"><a class="th" href="${yt(e.v)}" target="_blank" rel="noopener"><img src="${e.t}?v=3" alt="" width="640" height="360" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${e.v}/hqdefault.jpg'"></a><div class="t"><a href="${yt(e.v)}" target="_blank" rel="noopener"><span class="code">${esc(e.c)}</span><b>${esc(e.hi)}</b><span>${esc(e.en)}</span></a></div><button class="tick" type="button" data-v="${e.v}" aria-pressed="${!!seen[e.v]}" aria-label="देख लिया: ${esc(e.hi)}">✓</button></div>`).join(''):'<p class="hint">कुछ नहीं मिला। दूसरा शब्द आज़माइए।</p>';
   $('#eps').querySelectorAll('.tick').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;seen[v]=!seen[v];if(!seen[v])delete seen[v];save();list()}));
   const mod=D.eps.filter(e=>e.m==M), done=mod.filter(e=>seen[e.v]).length;
   $('#pbar').style.width=(mod.length?100*done/mod.length:0)+'%';
